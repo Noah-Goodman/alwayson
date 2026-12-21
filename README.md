@@ -8,7 +8,7 @@ Requires macOS 14+ and an admin account.
 
 ### Download
 
-1. Download [AlwaysOn.zip](https://github.com/Noah-Goodman/alwayson/releases/download/v1.0/AlwaysOn.zip) ([v1.0](https://github.com/Noah-Goodman/alwayson/releases/tag/v1.0)) and unzip it.
+1. Download [AlwaysOn.zip](https://github.com/Noah-Goodman/alwayson/releases/download/v1.1/AlwaysOn.zip) ([v1.1](https://github.com/Noah-Goodman/alwayson/releases/tag/v1.1)) and unzip it.
 2. Move `AlwaysOn.app` to Applications.
 3. Open it. macOS will block it because it isn't notarized: go to **System Settings › Privacy & Security** and click **Open Anyway**.
 
