@@ -74,21 +74,22 @@ struct MenuView: View {
         return "On since \(since.formatted(date: date, time: .shortened))"
     }
 
+    /// A Toggle with a visible label sizes itself to its content, so a Spacer can't push the
+    /// switch to the edge. The label is drawn as a separate Text and the Toggle's own label is
+    /// hidden (it is still read by VoiceOver).
     private var mainToggle: some View {
-        Toggle(isOn: Binding(
-            get: { controller.isOn },
-            // Deferred so the admin password dialog doesn't open in the middle of a view update.
-            set: { newValue in Task { @MainActor in controller.setOn(newValue) } }
-        )) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Stay awake with lid closed")
-                    .font(.body.weight(.medium))
-                Text("Disables sleep and keeps the system awake")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+        HStack {
+            Text("Stay awake with lid closed")
+                .font(.body.weight(.medium))
+            Spacer()
+            Toggle("Stay awake with lid closed", isOn: Binding(
+                get: { controller.isOn },
+                // Deferred so the admin password dialog doesn't open in the middle of a view update.
+                set: { newValue in Task { @MainActor in controller.setOn(newValue) } }
+            ))
+            .toggleStyle(.switch)
+            .labelsHidden()
         }
-        .toggleStyle(.switch)
         .disabled(controller.isBusy)
     }
 
