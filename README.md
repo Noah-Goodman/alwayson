@@ -53,6 +53,8 @@ cc -o alwayson program.c
 
 Click the cup in the menu bar. Enter your Mac password once to skip the password prompt on every toggle; it isn't stored.
 
+Optional: to fall back to your iPhone's hotspot when Wi-Fi drops, click **Open** next to Autoconnect hotspot and set **Ask to join hotspots** to **Automatic**.
+
 ## Uninstall
 
 Quit AlwaysOn, delete it from Applications, then:

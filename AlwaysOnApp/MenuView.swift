@@ -18,7 +18,7 @@ struct MenuView: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 mainToggle
-                hotspotToggle
+                hotspotShortcut
                 if let error = controller.errorMessage {
                     Text(error)
                         .font(.callout)
@@ -92,19 +92,23 @@ struct MenuView: View {
         .disabled(controller.isBusy)
     }
 
-    private var hotspotToggle: some View {
-        Toggle(isOn: .constant(false)) {
-            HStack(spacing: 6) {
+    /// Auto-joining a hotspot is a macOS setting that apps can't read or change, so this row
+    /// opens the Wi-Fi settings page where the user sets it.
+    private var hotspotShortcut: some View {
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("Autoconnect hotspot")
-                Text("Coming soon")
-                    .font(.caption2.weight(.medium))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Capsule().fill(Color.secondary.opacity(0.2)))
+                Text("Set \u{201C}Ask to join hotspots\u{201D} to Automatic to join your iPhone\u{2019}s hotspot when Wi-Fi drops.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer()
+            Button("Open") {
+                NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.wifi-settings-extension")!)
+            }
+            .help("Open Wi-Fi settings")
         }
-        .toggleStyle(.switch)
-        .disabled(true)
     }
 
     private var passwordSetup: some View {
