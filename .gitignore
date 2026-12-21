@@ -9,5 +9,8 @@ xcuserdata/
 # Command-line binary compiled from program.c
 /alwayson
 
+# Release zip, uploaded to GitHub Releases
+/AlwaysOn.zip
+
 # macOS
 .DS_Store
