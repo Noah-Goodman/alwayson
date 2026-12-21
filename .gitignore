@@ -1,0 +1,13 @@
+# Xcode build output (xcodebuild -derivedDataPath build)
+build/
+DerivedData/
+
+# Per-user Xcode state
+xcuserdata/
+*.xcuserstate
+
+# Command-line binary compiled from program.c
+/alwayson
+
+# macOS
+.DS_Store
