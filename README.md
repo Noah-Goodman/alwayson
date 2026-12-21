@@ -28,10 +28,10 @@ Requires Xcode 16+.
 
 ### Build in Terminal
 
-Requires Xcode 16+. From the repo folder:
+Requires Xcode 16+. From the repo folder, this builds a universal app that runs on Apple Silicon and Intel:
 
 ```bash
-xcodebuild -project AlwaysOn.xcodeproj -scheme AlwaysOn -configuration Release -derivedDataPath build build
+xcodebuild -project AlwaysOn.xcodeproj -scheme AlwaysOn -configuration Release -derivedDataPath build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build
 ```
 
 ```bash
